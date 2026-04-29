@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Ludo Premium</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, red, yellow, green, blue);
+  background-size: 400% 400%;
+  animation: bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove {
+  0% {background-position: left;}
+  100% {background-position: right;}
+}
+
+#cover {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+}
+
+#content {
+  display: none;
+  padding: 20px;
+  animation: fade 1s;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.card {
+  background: white;
+  color: black;
+  border-radius: 15px;
+  padding: 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px;
+  background: black;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.bracket {
+  text-align: left;
+  margin-top: 20px;
+}
+
+#countdown {
+  margin-top: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <h1>🎲 LUDO TOURNAMENT 🎲</h1>
+  <p id="guest"></p>
+  <button onclick="openInvite()">Buka Undangan</button>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+  <h1>🔥 Ludo Battle Night 🔥</h1>
+
+  <div class="card">
+    <p id="guest2"></p>
+
+    <p>Siapkan strategi terbaikmu dan kalahkan semua lawan 😎</p>
+
+    <p><b>📅 5 Mei 2026</b></p>
+    <p><b>⏰ 19.00 WIB</b></p>
+    <p><b>📍 Online - Ludo King</b></p>
+
+    <div id="countdown"></div>
+
+    <a class="btn" href="https://wa.me/6281234567890">Gabung Turnamen</a>
+
+    <div class="bracket">
+      <h3>🏆 Bracket Turnamen</h3>
+      <p>Player 1 vs Player 2</p>
+      <p>Player 3 vs Player 4</p>
+      <p>Final: Winner 1 vs Winner 2</p>
+    </div>
+  </div>
+</div>
+
+<!-- Musik Game -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9bce13.mp3">
+</audio>
+
+<script>
+// Ambil nama dari link
+const urlParams = new URLSearchParams(window.location.search);
+const name = urlParams.get('to');
+
+if(name){
+  document.getElementById("guest").innerHTML = "Halo " + name + " 👋";
+  document.getElementById("guest2").innerHTML = "Khusus untuk: " + name;
+}
+
+// buka undangan
+function openInvite(){
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("content").style.display = "block";
+  document.getElementById("music").play();
+}
+
+// countdown
+var countDate = new Date("May 5, 2026 19:00:00").getTime();
+
+setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDate - now;
+
+  var d = Math.floor(distance/(1000*60*60*24));
+  var h = Math.floor((distance/(1000*60*60))%24);
+  var m = Math.floor((distance/(1000*60))%60);
+
+  document.getElementById("countdown").innerHTML =
+    "⏳ " + d + " hari " + h + " jam " + m + " menit";
+}, 1000);
+</script>
+
+</body>
+</html>
